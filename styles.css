@@ -70,8 +70,7 @@ a{color:#0000ee}
 #shut.on{display:grid}
 
 @media (max-width:640px){
- .win{left:4px!important;width:calc(100vw - 8px)!important;max-height:calc(100% - 44px)}
- .title{touch-action:auto}
+ .win{max-height:calc(100% - 44px)}
  .icon{width:76px}
 }
 @media (prefers-reduced-motion:no-preference){.win.opening{animation:pop .12s steps(3)}@keyframes pop{from{transform:scale(.92);opacity:.4}}}

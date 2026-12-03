@@ -145,11 +145,14 @@ function resize(el,id){
 function drag(el,id){
   const bar=el.querySelector('.title');
   bar.addEventListener('pointerdown',e=>{
-    if(e.target.closest('.tb')||wins[id].max||mobile())return;
+    if(e.target.closest('.tb')||wins[id].max||e.button>0)return; e.preventDefault(); focus(id);
     const sx=e.clientX-el.offsetLeft, sy=e.clientY-el.offsetTop; bar.setPointerCapture(e.pointerId);
-    const mv=ev=>{el.style.left=Math.max(-el.offsetWidth+60,Math.min(innerWidth-60,ev.clientX-sx))+'px'; el.style.top=Math.max(0,Math.min(innerHeight-60,ev.clientY-sy))+'px'};
-    const up=()=>{bar.removeEventListener('pointermove',mv); bar.removeEventListener('pointerup',up)};
-    bar.addEventListener('pointermove',mv); bar.addEventListener('pointerup',up);
+    const mv=ev=>{
+      el.style.left=Math.max(60-el.offsetWidth,Math.min(innerWidth-60,ev.clientX-sx))+'px';
+      el.style.top=Math.max(0,Math.min(desk.clientHeight-30,ev.clientY-sy))+'px';
+    };
+    const up=()=>{bar.removeEventListener('pointermove',mv); bar.removeEventListener('pointerup',up); bar.removeEventListener('pointercancel',up)};
+    bar.addEventListener('pointermove',mv); bar.addEventListener('pointerup',up); bar.addEventListener('pointercancel',up);
   });
 }
 
