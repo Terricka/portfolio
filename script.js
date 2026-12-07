@@ -590,19 +590,16 @@ function open(id, title, icon, html, w = 420, status = "", h = 0) {
     return;
   }
   const el = document.createElement("div");
-  el.className = "win raised opening";
+  el.className = "win raised opening welcome-container";
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-label", title);
   const maxW = Math.min(w, innerWidth - 8);
+  el.style.height = 300 + "px"
   el.style.width = maxW + "px";
-  if (h) el.style.height = Math.min(h, innerHeight - 80) + "px";
+  if (h) el.style.height = 400 + "px";
   const n = Object.keys(wins).length;
-  el.style.left =
-    Math.max(
-      4,
-      Math.min(140 + n * 28 + (offset % 3) * 8, innerWidth - maxW - 4),
-    ) + "px";
-  el.style.top = Math.max(4, Math.min(30 + n * 28, innerHeight - 300)) + "px";
+  el.style.left = 300 + "px";
+  el.style.top = 200+ "px";
   el.innerHTML = `<div class="title"><svg><use href="#i-${icon}"/></svg><span class="t">${esc(title)}</span>
    <button class="tb" data-a="min" aria-label="Minimize">_</button><button class="tb" data-a="max" aria-label="Maximize">▫</button><button class="tb" data-a="close" aria-label="Close">✕</button></div>
    <div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
@@ -632,7 +629,7 @@ function open(id, title, icon, html, w = 420, status = "", h = 0) {
   el.querySelector(".title").addEventListener("dblclick", (e) => {
     if (!e.target.closest(".tb")) toggleMax(id);
   });
-  drag(el, id);
+  // drag(el, id);
   resize(el, id);
   focus(id);
   el.querySelectorAll("[data-open]").forEach(

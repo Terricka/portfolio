@@ -4,16 +4,13 @@ j$(function() {
     
         function hideGallery () {
            const imagesToHide = document.querySelectorAll('[data-is-active="false"');
-            console.log('images to hide:', imagesToHide)
             j$(imagesToHide).hide() 
         }
 
         function changeImage (galleryIndex, imageIndex) {
-            console.log('ch')
             const windowGalleries = document.querySelectorAll('.window-gallery')
             const currentGallery = windowGalleries[galleryIndex];
             const images = j$(currentGallery).children('.image').toArray()
-            console.log(images)
             j$(images).attr('data-is-active', false)
             j$(images[imageIndex-1]).attr('data-is-active', true).show()
         
@@ -41,20 +38,120 @@ j$(function() {
 
         function labelGalleries () {
             const windowGalleries = document.querySelectorAll('.window-gallery')
-            console.log(windowGalleries)
             for (let i = 0; i < windowGalleries.length; i++) {
                 windowGalleries[i].id = 'window-gallery-' + i
                 loadImageCounts(windowGalleries[i], i)
             }
         }
 
-        console.log('loaded')
+        function placeDivsOnCircle () {
+            const container = document.getElementById('circle-container');
+            const items = j$('.opening:not(".welcome-container")').toArray();
 
-        
+
+            const radius = window.innerWidth * .3 / 2; // Half of the container's width/height
+            const centerX = container.offsetWidth / 2;
+            const centerY = container.offsetHeight / 2;
+            const totalItems = items.length;
+
+            items.forEach((item, index) => {
+            // Calculate the angle for the current item in radians
+            // Subtracting Math.PI / 2 starts the first item at the top (12 o'clock) instead of the right (3 o'clock)
+            const angle = (index / totalItems) * (2 * Math.PI) - (Math.PI / 2);
+
+            // Calculate X and Y positions
+            const x = centerX + radius * Math.cos(angle);
+            const y = centerY + radius * Math.sin(angle);
+
+            // Apply positions
+                item.style.left = `${x}px`;
+                item.style.top = `${y}px`;
+                item.style.zIndex = index * -1
+            });
+
+        }
 
         hideGallery()
         labelGalleries();
+        placeDivsOnCircle()
         // loadImageCounts()
     // })
 })
 
+
+// make every window draggable
+let topZ = 100;
+
+document.addEventListener('pointerdown', e => {
+  const bar = e.target.closest('.win .title');
+  if (!bar || e.target.closest('.tb') || e.button > 0) return;  // ignore the min/max/close buttons
+
+  const win = bar.closest('.win');
+  e.preventDefault();
+  win.style.zIndex = ++topZ;                                     // bring to front
+
+  const sx = e.clientX - win.offsetLeft;
+  const sy = e.clientY - win.offsetTop;
+  bar.setPointerCapture(e.pointerId);
+
+  const move = ev => {
+    win.style.left = Math.max(60 - win.offsetWidth, Math.min(innerWidth - 60, ev.clientX - sx)) + 'px';
+    win.style.top  = Math.max(0, Math.min(innerHeight - 60, ev.clientY - sy)) + 'px';
+  };
+  const stop = () => {
+    bar.removeEventListener('pointermove', move);
+    bar.removeEventListener('pointerup', stop);
+    bar.removeEventListener('pointercancel', stop);
+  };
+  bar.addEventListener('pointermove', move);
+  bar.addEventListener('pointerup', stop);
+  bar.addEventListener('pointercancel', stop);
+});
+
+
+// Give every .win its eight resize handles (existing and future ones)
+const addHandles = win => {
+  if (win.querySelector('.rz')) return;
+  ['n','s','e','w','nw','ne','sw','se'].forEach(d => {
+    const i = document.createElement('i');
+    i.className = 'rz';
+    i.dataset.d = d;
+    win.appendChild(i);
+  });
+};
+document.querySelectorAll('.win').forEach(addHandles);
+new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(n => {
+  if (n.nodeType !== 1) return;
+  if (n.matches('.win')) addHandles(n);
+  n.querySelectorAll('.win').forEach(addHandles);
+}))).observe(document.body, { childList: true, subtree: true });
+
+// 2) One listener that resizes whichever window's handle you grab
+document.addEventListener('pointerdown', e => {
+  const h = e.target.closest('.rz');
+  if (!h || e.button > 0 || matchMedia('(max-width:640px)').matches) return;
+
+  const win = h.closest('.win');
+  e.preventDefault();
+  const d = h.dataset.d, minW = 280, minH = 180;
+  const r = { x: e.clientX, y: e.clientY, l: win.offsetLeft, t: win.offsetTop, w: win.offsetWidth, h: win.offsetHeight };
+  h.setPointerCapture(e.pointerId);
+
+  const move = ev => {
+    const dx = ev.clientX - r.x, dy = ev.clientY - r.y;
+    let L = r.l, T = r.t, W = r.w, H = r.h;
+    if (d.includes('e')) W = Math.max(minW, r.w + dx);
+    if (d.includes('s')) H = Math.max(minH, r.h + dy);
+    if (d.includes('w')) { W = Math.max(minW, r.w - dx); L = r.l + r.w - W; }
+    if (d.includes('n')) { T = Math.max(0, Math.min(r.t + dy, r.t + r.h - minH)); H = r.t + r.h - T; }
+    Object.assign(win.style, { left: L + 'px', top: T + 'px', width: W + 'px', height: H + 'px' });
+  };
+  const stop = () => {
+    h.removeEventListener('pointermove', move);
+    h.removeEventListener('pointerup', stop);
+    h.removeEventListener('pointercancel', stop);
+  };
+  h.addEventListener('pointermove', move);
+  h.addEventListener('pointerup', stop);
+  h.addEventListener('pointercancel', stop);
+});
