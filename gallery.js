@@ -54,7 +54,7 @@ j$(function() {
             const items = j$('.opening:not(".welcome-container")').toArray();
 
 
-            const radius = window.innerWidth * .3 / 2; // Half of the container's width/height
+            const radius = window.innerWidth * .2 ; // Half of the container's width/height
             const centerX = container.offsetWidth / 2;
             const centerY = container.offsetHeight / 2;
             const totalItems = items.length;
@@ -69,10 +69,11 @@ j$(function() {
             const y = centerY + radius * Math.sin(angle);
 
             finalPlacements.push([x,y])
+            // console.log(finalPlacements, item.style.left, item.style.top)
 
             // Apply positions
-                // item.style.left = `${x}px`;
-                // item.style.top = `${y}px`;
+                item.style.left = `${x}px`;
+                item.style.top = `${y}px`;
                 item.style.zIndex = index * -1
             });
 
@@ -86,29 +87,70 @@ j$(function() {
             const totalItems = items.length;
             const steps = perimeter / totalItems
 
+            console.log(finalPlacements)
+
             items.forEach((item, index) => {
-                const distance = index * steps;
-                if (distance < width) {
-                // Top edge (left to right)
-                    x = distance + (width * .2);
-                    y = 0 + 200;
-                } else if (index === 3) {
-                    // Right edge (top to bottom)
-                    x = width + 200;
-                    y = height / 2;
-                } else if (distance < width * 3) {
-                    // Bottom edge (right to left)
-                    x = width - (distance - width * 2);
-                    y = height - 200;
-                } else {
-                    // Left edge (bottom to top)
-                    x = 150;
-                    y = height / 2;
-                }
-                item.style.position = 'absolute';
-                item.style.left = `${x}px`;
-                item.style.top = `${y}px`;
+                // const distance = index * steps;
+                // if (distance < width) {
+                // // Top edge (left to right)
+                //     x = distance + (width * .2);
+                //     y = 0 + 200;
+                // } else if (index === 3) {
+                //     // Right edge (top to bottom)
+                //     x = width + 200;
+                //     y = height / 2;
+                // } else if (distance < width * 3) {
+                //     // Bottom edge (right to left)
+                //     x = width - (distance - width * 2);
+                //     y = height - 200;
+                // } else {
+                //     // Left edge (bottom to top)
+                //     x = 150;
+                //     y = height / 2;
+                // }
+                // item.style.position = 'absolute';
+
+                 const maxX = window.innerWidth - item.offsetWidth;
+                const maxY = window.innerHeight - item.offsetHeight;
+
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+
+                item.style.left = `${randomX}px`;
+                item.style.top = `${randomY}px`;
                 item.style.transform = 'translate(-50%, -50%)';
+
+                console.log(finalPlacements[index], randomX, randomY)
+
+                setTimeout(() => {
+                    gsap.to(
+                        item,
+                        {
+                            x: (finalPlacements[index][0] < randomX ? `-=${randomX - finalPlacements[index][0]}` : `+=${finalPlacements[index][0] - randomX}`),
+                            y: (finalPlacements[index][0] < randomY ? `-=${randomY - finalPlacements[index][1]}` : `+=${finalPlacements[index][1] - randomY}`),
+                            // x: (finalPlacements[index][0] > randomX ? `-=${(finalPlacements[index][0] - randomX)}` : `-=${(finalPlacements[index][0] - randomX)}`),
+                            // y: (finalPlacements[index][1] > randomY ? (finalPlacements[index][1] - randomY) : finalPlacements[index][1]) - randomY,
+                            duration: 1,
+                            ease: "power2.out"
+                        },
+
+                    )
+                    
+                    // // gsap.to(item, { x: 0, y: 0, duration: 1, ease: "power2.out" });
+                    // gsap.fromTo(item, 
+                    //     { x: x, y: y },
+                    //     { 
+                    //         x: finalPlacements[index][0], 
+                    //         y: finalPlacements[index][1], 
+                    //         duration: 1, 
+                    //         ease: "power2.out" 
+                    //         }
+                    //     );
+
+                     
+                    // item.style.transform = "translate(0, 0)";
+                }, 2000)
+
             })
 
             
@@ -116,8 +158,13 @@ j$(function() {
 
         hideGallery()
         labelGalleries();
+        placeDivsOnCircle();
         initializeGallery();
-        placeDivsOnCircle()
+        // gsap.from(".project-window", {
+        //     y: -80,
+        //     opacity: 1,
+        //     ease: "bounce.inOut",
+        // });
         // loadImageCounts()
     // })
 })
