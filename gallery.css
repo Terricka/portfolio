@@ -88,8 +88,7 @@ body{background:
 }
 
 .project-window {
-    transition: width 0.3s ease-out;
-    transition: height 0.3s ease-out;
+    transition: translate 1s ease-out;
     /* transition: left 0.6s ease-out;
     transition: top 0.6s ease-out; */
 }

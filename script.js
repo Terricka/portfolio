@@ -594,12 +594,12 @@ function open(id, title, icon, html, w = 420, status = "", h = 0) {
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-label", title);
   const maxW = Math.min(w, innerWidth - 8);
-  el.style.height = 300 + "px"
+  el.style.height = 300 + "px";
   el.style.width = maxW + "px";
   if (h) el.style.height = 400 + "px";
   const n = Object.keys(wins).length;
   el.style.left = 300 + "px";
-  el.style.top = 200+ "px";
+  el.style.top = 200 + "px";
   el.innerHTML = `<div class="title"><svg><use href="#i-${icon}"/></svg><span class="t">${esc(title)}</span>
    <button class="tb" data-a="min" aria-label="Minimize">_</button><button class="tb" data-a="max" aria-label="Maximize">▫</button><button class="tb" data-a="close" aria-label="Close">✕</button></div>
    <div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
@@ -685,10 +685,10 @@ function toggleMax(id) {
       height: e.style.height,
     };
     Object.assign(e.style, {
-      left: "0px",
-      top: "0px",
-      width: "100%",
-      height: "100%",
+      left: "50%",
+      top: "50%",
+      width: "50vw",
+      height: "50vh",
     });
     w.max = true;
   }

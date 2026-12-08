@@ -8,13 +8,13 @@ let divStyles = []
 j$(function() {
     // document.addEventListener('DOMContentLoaded', () => {
 
-        j$('.tb').click((evt) => {
+        j$('.maximize-button').click((evt) => {
             // console.log(this, evt)
             const windowDoc = evt.currentTarget.parentElement.parentElement;
             const windowId = parseInt(windowDoc.id.split('project-window-')[1]);
             j$(windowDoc).toggleClass('maximized')
         })    
-        
+
         function hideGallery () {
            const imagesToHide = document.querySelectorAll('[data-is-active="false"');
             j$(imagesToHide).hide() 
