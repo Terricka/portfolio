@@ -19,6 +19,68 @@ j$(function() {
            const imagesToHide = document.querySelectorAll('[data-is-active="false"');
             j$(imagesToHide).hide() 
         }
+        
+        function moveItems () {
+            gsap.registerPlugin(MotionPathPlugin);
+            const items = gsap.utils.toArray(".project-window");
+            const orbitTimeline = gsap.timeline({ repeat: -1 });
+            // const startProgress = index / items.length;
+
+            items.forEach((item, index) => {
+                const startProgress = index / items.length;
+                orbitTimeline.to(item, {
+                    duration: 20,
+                    repeat: -1,
+                    ease: "none",
+                    motionPath: {
+                        path: "#circle",
+                        align: "#circle",
+                        alignOrigin: [0.5, 0.5], // Centers the div on the path
+                        autoRotate: false,        // Set to true if the div should tilt with the curve
+                        start: startProgress,
+                        end: startProgress + 1
+                    }
+                }, 0);
+
+
+                item.addEventListener("click", () => {
+                    orbitTimeline.paused(!orbitTimeline.paused());
+                });
+            })
+
+    
+            // const container = document.getElementById('circle-container');
+
+            // const radius = container.clientWidth * .2 ; // Half of the container's width/height
+            // const centerX = container.offsetWidth / 2;
+            // const centerY = container.offsetHeight / 2;
+            // const speed = 0.03
+
+            // let angle = 0;
+
+            // console.log(radius, centerX, centerY)
+
+            // const items = j$('.project-window').toArray();
+
+            // function animate () {
+            //     items.forEach((item, index) => {
+            //         const x = centerX + radius * Math.cos(angle);
+            //         const y = centerY + radius * Math.sin(angle);
+
+            //         // 2. Apply positions (subtract half the item's width/height to center it)
+            //         item.style.left = `${x - 15}px`;
+            //         item.style.top = `${y - 15}px`;
+
+            //         // 3. Increment the angle for the next frame
+            //         angle += speed;
+
+            //         // 4. Loop smoothly
+            //         requestAnimationFrame(moveItems);
+            //     })
+            // }
+            // animate()
+        }
+
 
         function changeImage (galleryIndex, imageIndex) {
             const windowGalleries = document.querySelectorAll('.window-gallery')
@@ -127,6 +189,8 @@ j$(function() {
 
                     projectDivs.push(item)
                     divStyles.push(item.style)
+
+                    // moveItems();
                 }, 1000)
 
             })
@@ -137,6 +201,10 @@ j$(function() {
         labelGalleries();
         placeDivsOnCircle();
         initializeGallery();
+
+        setTimeout(() => {
+            moveItems()
+        }, 3000)
     // })
 })
 

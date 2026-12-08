@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="gallery.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/MotionPathPlugin.min.js"></script>
 </head>
 
 <body>
@@ -50,7 +51,15 @@
 
     <div id="desktop" class="wrapper" role="application" aria-label="Desktop">
         <div id="circle-container" class="circle-container">
-            <div class="circle">
+            <svg viewBox="0 0 100 100" style="width: 50vmin; height: 50vmin; display: block; z-index: -9">
+            <!-- Circle centered at (50, 50) with radius 50 -->
+                <path 
+                    id="circle" 
+                    d="M 50, 0 
+                    A 50,50 0 1,0 50,100 
+                    A 50,50 0 1,0 50,0 Z" 
+                    fill="transparent" />
+            </svg>
                 <!-- JEFF KOONS MOON PHASES& PACE VERSO-->
                 <div class="win raised opening project-window" role="dialog"
                     style="position:absolute; top: 300px; right: 200px;">
@@ -562,7 +571,7 @@
                         <div>Ln 1, Col 1</div>
                     </div>
                 </div>
-            </div>
+            </path>
         </div>
         <!-- <div class="win raised opening" role="dialog">
             <div class="title"><svg>
