@@ -81,37 +81,11 @@ j$(function() {
 
         function initializeGallery () {
             const items = j$('.opening:not(".welcome-container")').toArray();
-            const width = window.innerWidth - 400;
-            const height = window.innerHeight;
-            const perimeter = (width * 2) + (height * 2);
-            const totalItems = items.length;
-            const steps = perimeter / totalItems
-
-            console.log(finalPlacements)
 
             items.forEach((item, index) => {
-                // const distance = index * steps;
-                // if (distance < width) {
-                // // Top edge (left to right)
-                //     x = distance + (width * .2);
-                //     y = 0 + 200;
-                // } else if (index === 3) {
-                //     // Right edge (top to bottom)
-                //     x = width + 200;
-                //     y = height / 2;
-                // } else if (distance < width * 3) {
-                //     // Bottom edge (right to left)
-                //     x = width - (distance - width * 2);
-                //     y = height - 200;
-                // } else {
-                //     // Left edge (bottom to top)
-                //     x = 150;
-                //     y = height / 2;
-                // }
-                // item.style.position = 'absolute';
 
-                 const maxX = window.innerWidth - item.offsetWidth;
-                const maxY = window.innerHeight - item.offsetHeight;
+                const maxX = window.innerWidth
+                const maxY = window.innerHeight
 
                 const randomX = Math.floor(Math.random() * maxX);
                 const randomY = Math.floor(Math.random() * maxY);
@@ -120,35 +94,26 @@ j$(function() {
                 item.style.top = `${randomY}px`;
                 item.style.transform = 'translate(-50%, -50%)';
 
-                console.log(finalPlacements[index], randomX, randomY)
-
                 setTimeout(() => {
                     gsap.to(
                         item,
                         {
                             x: (finalPlacements[index][0] < randomX ? `-=${randomX - finalPlacements[index][0]}` : `+=${finalPlacements[index][0] - randomX}`),
                             y: (finalPlacements[index][0] < randomY ? `-=${randomY - finalPlacements[index][1]}` : `+=${finalPlacements[index][1] - randomY}`),
-                            // x: (finalPlacements[index][0] > randomX ? `-=${(finalPlacements[index][0] - randomX)}` : `-=${(finalPlacements[index][0] - randomX)}`),
-                            // y: (finalPlacements[index][1] > randomY ? (finalPlacements[index][1] - randomY) : finalPlacements[index][1]) - randomY,
                             duration: 1,
                             ease: "power2.out"
                         },
 
                     )
-                    
-                    // // gsap.to(item, { x: 0, y: 0, duration: 1, ease: "power2.out" });
-                    // gsap.fromTo(item, 
-                    //     { x: x, y: y },
-                    //     { 
-                    //         x: finalPlacements[index][0], 
-                    //         y: finalPlacements[index][1], 
-                    //         duration: 1, 
-                    //         ease: "power2.out" 
-                    //         }
-                    //     );
 
-                     
-                    // item.style.transform = "translate(0, 0)";
+                    gsap.to(".welcome-container", {
+                        duration: 1,
+                        top: "50%",
+                        left: "50%",
+                        xPercent: -50,
+                        yPercent: -50,
+                        ease: "power2.out"
+                    });
                 }, 2000)
 
             })
@@ -160,12 +125,6 @@ j$(function() {
         labelGalleries();
         placeDivsOnCircle();
         initializeGallery();
-        // gsap.from(".project-window", {
-        //     y: -80,
-        //     opacity: 1,
-        //     ease: "bounce.inOut",
-        // });
-        // loadImageCounts()
     // })
 })
 
