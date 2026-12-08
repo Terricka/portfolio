@@ -52,7 +52,7 @@ const ME = {
   ],
 };
 const V = (id) => "https://vimeo.com/" + id;
-const X = {
+const projectInfo = {
   "sonic-graf": {
     desc: "Music helps people say what is otherwise hard to say. Building on hip-hop culture, cyborgism and activism, Sonic Graffiti speculates on the social significance of music in the near future and its effect on how people interact with technology.",
     sections: [
@@ -564,7 +564,7 @@ const PROJECTS = [
   stack: a[6],
   desc: a[7],
   ...a[8],
-  ...(X[a[1]] || {}),
+  ...(projectInfo[a[1]] || {}),
 }));
 /* ==================================== */
 

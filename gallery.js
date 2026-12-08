@@ -1,4 +1,8 @@
 var j$ = jQuery.noConflict();
+
+let finalPlacements = [];
+let initialPlacements = []
+
 j$(function() {
     // document.addEventListener('DOMContentLoaded', () => {
     
@@ -45,6 +49,7 @@ j$(function() {
         }
 
         function placeDivsOnCircle () {
+            finalPlacements = [];
             const container = document.getElementById('circle-container');
             const items = j$('.opening:not(".welcome-container")').toArray();
 
@@ -63,16 +68,55 @@ j$(function() {
             const x = centerX + radius * Math.cos(angle);
             const y = centerY + radius * Math.sin(angle);
 
+            finalPlacements.push([x,y])
+
             // Apply positions
-                item.style.left = `${x}px`;
-                item.style.top = `${y}px`;
+                // item.style.left = `${x}px`;
+                // item.style.top = `${y}px`;
                 item.style.zIndex = index * -1
             });
 
         }
 
+        function initializeGallery () {
+            const items = j$('.opening:not(".welcome-container")').toArray();
+            const width = window.innerWidth - 400;
+            const height = window.innerHeight;
+            const perimeter = (width * 2) + (height * 2);
+            const totalItems = items.length;
+            const steps = perimeter / totalItems
+
+            items.forEach((item, index) => {
+                const distance = index * steps;
+                if (distance < width) {
+                // Top edge (left to right)
+                    x = distance + (width * .2);
+                    y = 0 + 200;
+                } else if (index === 3) {
+                    // Right edge (top to bottom)
+                    x = width + 200;
+                    y = height / 2;
+                } else if (distance < width * 3) {
+                    // Bottom edge (right to left)
+                    x = width - (distance - width * 2);
+                    y = height - 200;
+                } else {
+                    // Left edge (bottom to top)
+                    x = 150;
+                    y = height / 2;
+                }
+                item.style.position = 'absolute';
+                item.style.left = `${x}px`;
+                item.style.top = `${y}px`;
+                item.style.transform = 'translate(-50%, -50%)';
+            })
+
+            
+        }
+
         hideGallery()
         labelGalleries();
+        initializeGallery();
         placeDivsOnCircle()
         // loadImageCounts()
     // })
