@@ -47,38 +47,6 @@ j$(function() {
                     orbitTimeline.paused(!orbitTimeline.paused());
                 });
             })
-
-    
-            // const container = document.getElementById('circle-container');
-
-            // const radius = container.clientWidth * .2 ; // Half of the container's width/height
-            // const centerX = container.offsetWidth / 2;
-            // const centerY = container.offsetHeight / 2;
-            // const speed = 0.03
-
-            // let angle = 0;
-
-            // console.log(radius, centerX, centerY)
-
-            // const items = j$('.project-window').toArray();
-
-            // function animate () {
-            //     items.forEach((item, index) => {
-            //         const x = centerX + radius * Math.cos(angle);
-            //         const y = centerY + radius * Math.sin(angle);
-
-            //         // 2. Apply positions (subtract half the item's width/height to center it)
-            //         item.style.left = `${x - 15}px`;
-            //         item.style.top = `${y - 15}px`;
-
-            //         // 3. Increment the angle for the next frame
-            //         angle += speed;
-
-            //         // 4. Loop smoothly
-            //         requestAnimationFrame(moveItems);
-            //     })
-            // }
-            // animate()
         }
 
 
@@ -151,6 +119,10 @@ j$(function() {
 
         }
 
+        function animateBackground () {
+
+        }
+
         function initializeGallery () {
             const items = j$('.opening:not(".welcome-container")').toArray();
             projectDivs = [];
@@ -189,8 +161,6 @@ j$(function() {
 
                     projectDivs.push(item)
                     divStyles.push(item.style)
-
-                    // moveItems();
                 }, 1000)
 
             })
@@ -198,6 +168,7 @@ j$(function() {
         }
 
         hideGallery()
+        animateBackground()
         labelGalleries();
         placeDivsOnCircle();
         initializeGallery();
