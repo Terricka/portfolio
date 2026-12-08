@@ -2,10 +2,19 @@ var j$ = jQuery.noConflict();
 
 let finalPlacements = [];
 let initialPlacements = []
+let projectDivs = []
+let divStyles = []
 
 j$(function() {
     // document.addEventListener('DOMContentLoaded', () => {
-    
+
+        j$('.tb').click((evt) => {
+            // console.log(this, evt)
+            const windowDoc = evt.currentTarget.parentElement.parentElement;
+            const windowId = parseInt(windowDoc.id.split('project-window-')[1]);
+            j$(windowDoc).toggleClass('maximized')
+        })    
+        
         function hideGallery () {
            const imagesToHide = document.querySelectorAll('[data-is-active="false"');
             j$(imagesToHide).hide() 
@@ -44,6 +53,7 @@ j$(function() {
             const windowGalleries = document.querySelectorAll('.window-gallery')
             for (let i = 0; i < windowGalleries.length; i++) {
                 windowGalleries[i].id = 'window-gallery-' + i
+                windowGalleries[i].parentElement.parentElement.id = 'project-window-' + i
                 loadImageCounts(windowGalleries[i], i)
             }
         }
@@ -81,9 +91,9 @@ j$(function() {
 
         function initializeGallery () {
             const items = j$('.opening:not(".welcome-container")').toArray();
-
+            projectDivs = [];
+            divStyles = [];
             items.forEach((item, index) => {
-
                 const maxX = window.innerWidth
                 const maxY = window.innerHeight
 
@@ -114,6 +124,9 @@ j$(function() {
                         yPercent: -50,
                         ease: "power2.out"
                     });
+
+                    projectDivs.push(item)
+                    divStyles.push(item.style)
                 }, 2000)
 
             })
