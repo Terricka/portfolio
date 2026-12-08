@@ -127,11 +127,10 @@ j$(function() {
 
                     projectDivs.push(item)
                     divStyles.push(item.style)
-                }, 2000)
+                }, 1000)
 
             })
-
-            
+ 
         }
 
         hideGallery()
@@ -144,6 +143,13 @@ j$(function() {
 
 // make every window draggable
 let topZ = 100;
+
+document.addEventListener('click', e => { 
+    const projectWindow = e.target.closest('.project-window');
+    e.preventDefault();
+    projectWindow.style.zIndex = ++topZ;
+
+})
 
 document.addEventListener('pointerdown', e => {
   const bar = e.target.closest('.win .title');
