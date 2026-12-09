@@ -215,8 +215,6 @@ j$(function() {
         function placeDivsInList () {
             const items = gsap.utils.toArray(".project-window");
             const welcome = gsap.utils.toArray(".welcome-container")[0]
-            const steps = items.length
-            console.log(items[0].children[0].getBoundingClientRect())
 
             items.forEach((item, index) => {
                 const posY = window.innerHeight - (index * 25);
