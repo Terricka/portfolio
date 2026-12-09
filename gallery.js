@@ -13,7 +13,15 @@ j$(function() {
             const windowDoc = evt.currentTarget.parentElement.parentElement;
             const windowId = parseInt(windowDoc.id.split('project-window-')[1]);
             j$(windowDoc).toggleClass('maximized')
-        })    
+        })   
+        
+        j$('.up-button').click(() => {
+            moveUpList()
+        })
+
+        j$('.down-button').click(() => {
+            moveDownList()
+        })
 
         function hideGallery () {
            const imagesToHide = document.querySelectorAll('[data-is-active="false"');
@@ -243,6 +251,42 @@ j$(function() {
             })
         }
 
+        function moveUpList () {
+            const items = j$('.project-window').toArray()
+            const current = getDivOnTop()
+            const id = parseInt(current.id.split("project-window-")[1])
+            if (id === items.length) {
+                return
+            } else {
+                items[id+1].style.zIndex = current.style.zIndex
+                current.style.zIndex = id - 1
+            }
+        }
+
+        function moveDownList () {
+            const items = j$('.project-window').toArray()
+            const current = getDivOnTop()
+            const id = parseInt(current.id.split("project-window-")[1])
+            if (id === 0) {
+                return
+            } else {
+                items[id-1].style.zIndex = current.style.zIndex
+                current.style.zIndex = -(id + 1)
+            }
+        }
+
+        function getDivOnTop () {
+            const children = Array.from(document.querySelectorAll('.project-window'));
+
+            const highestZElement = children.reduce((topEl, currentEl) => {
+                const topZ = parseInt(getComputedStyle(topEl).zIndex) || 0;
+                const currentZ = parseInt(getComputedStyle(currentEl).zIndex) || 0;
+                return currentZ >= topZ ? currentEl : topEl;
+            });
+            return highestZElement
+            
+        }
+
         hideGallery()
         animateBackground()
         labelGalleries();
@@ -272,7 +316,10 @@ let topZ = 100;
 document.addEventListener('click', e => { 
     const projectWindow = e.target.closest('.project-window');
     e.preventDefault();
-    projectWindow.style.zIndex = ++topZ;
+    if (projectWindow) {
+       projectWindow.style.zIndex = ++topZ ; 
+    }
+    
 
 })
 

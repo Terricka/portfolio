@@ -110,7 +110,40 @@ body {
     left: 100px;
 } */
 
-.desktop-icons {
+#desktop-controls {
+    width: 100%;
+    padding: 0 .5rem 0 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+}
+
+#desktop-icons {
     display: flex;
     z-index: 9999
+}
+
+@media screen and (min-width: 768px) {
+    #mobile-navigation {
+        display: none;
+    }
+}
+
+.maximized, #mobile-navigation { 
+    z-index: 99999999 !important;
+}
+
+.up-button, .down-button {
+    padding: .5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: .75rem;
+    cursor: pointer;
+    z-index: 99999;
+}
+
+.up-button:active, 
+.down-button:active {
+    border-color: #000 #fff #fff #000;
 }
