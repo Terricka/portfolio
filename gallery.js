@@ -37,8 +37,8 @@ j$(function() {
                         align: "#circle",
                         alignOrigin: [0.5, 0.5], // Centers the div on the path
                         autoRotate: false,        // Set to true if the div should tilt with the curve
-                        start: startProgress,
-                        end: startProgress + 1
+                        start: -startProgress,
+                        end: -startProgress -1
                     }
                 }, 0);
 
@@ -120,10 +120,47 @@ j$(function() {
         }
 
         function animateBackground () {
+            const body = document.getElementById('body');
+
+            const xTo = gsap.quickTo(body, "--mouse-x", {
+                duration: 0.4,
+                ease: "power3.out",
+                unit: "px" // Ensures GSAP appends 'px' to the number
+            });
+
+            const yTo = gsap.quickTo(body, "--mouse-y", {
+                duration: 0.4,
+                ease: "power3.out",
+                unit: "px"
+            });
+
+            body.style.background= `
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 1 0 0 1 0 1 0 0 1 0 1 0 0 1 0 0 .1 .3 0'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/6px 6px,
+                radial-gradient(circle,rgba(255,255,255,.35) 0 1.5px,transparent 2px) 0 0/42px 42px,
+                radial-gradient(circle,rgba(255,255,255,.3) 0 1px,transparent 1.5px) 0 0/14px 14px,
+                radial-gradient(circle,rgba(30,0,70,.22) 0 1px,transparent 1.5px) 7px 7px/14px 14px,
+                radial-gradient(ellipse 60% 55% at 15% 20%,#42ff2d 0,transparent 70%),
+                radial-gradient(ellipse 55% 60% at 85% 15%,#8a00b8 0,transparent 70%),
+                radial-gradient(ellipse 60% 60% at 80% 85%,#17181b 0,transparent 70%),
+                radial-gradient(ellipse 45% 45% at 20% 90%,#1a1b19 0,transparent 70%),
+                #1e1d22;
+            `
+
+            body.addEventListener("mousemove", (e) => {
+                const rect = body.getBoundingClientRect();
+                
+                // Calculate mouse position relative to the card's top-left corner
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                // Update the gradient position
+                xTo(x);
+                yTo(y);
+            });
 
         }
 
-        function initializeGallery () {
+        function initializeAnimateGallery () {
             const items = j$('.opening:not(".welcome-container")').toArray();
             projectDivs = [];
             divStyles = [];
@@ -167,15 +204,64 @@ j$(function() {
  
         }
 
+        function placeDivsInList () {
+            const items = gsap.utils.toArray(".project-window");
+            const welcome = gsap.utils.toArray(".welcome-container")[0]
+            const steps = items.length
+            console.log(items[0].children[0].getBoundingClientRect())
+
+            items.forEach((item, index) => {
+                const posY = window.innerHeight - (index * 25);
+
+                const currentX = item.getBoundingClientRect().left;
+                const currentY = item.getBoundingClientRect().bottom + 25;
+                const currentHeight = item.getBoundingClientRect().height;
+                gsap.to(item, {
+                    x: (0 < currentX ? `-=${currentX - 0}` : `+=${0 - currentX}`),
+                    y: (posY < currentY ? `-=${currentY - posY}` : `+=${posY - currentY}`), // Moves card 0 by 0px, card 1 by 25px, card 2 by 50px, etc.
+                    duration: 0.6,
+                    stagger: 0.1,             // Delays each card's animation slightly for a cascading effect
+                    ease: "power2.out",
+                });
+                item.style.zIndex = -index
+            })
+
+            const welcomePosX = (window.innerWidth - welcome.getBoundingClientRect().width) / 2 
+            const welcomePosY = (window.innerHeight - welcome.getBoundingClientRect().height) / 2
+            const welcomeCurrentX = welcome.getBoundingClientRect().left;
+            const welcomeCurrentY = welcome.getBoundingClientRect().top;
+            gsap.to(welcome, {
+                x: (welcomePosX < welcomeCurrentX ? `-=${welcomeCurrentX - welcomePosX}` : `+=${welcomePosX - welcomeCurrentX}`),
+                y: (welcomePosY < welcomeCurrentY ? `-=${welcomeCurrentY - welcomePosY}` : `+=${welcomePosY - welcomeCurrentY}`)
+            })
+        }
+
+        function sizeMobileWindows () {
+            const projectWindows = j$('.project-window').toArray();
+            projectWindows.forEach((proj) => {
+                proj.style.width = "100%"
+            })
+        }
+
         hideGallery()
         animateBackground()
         labelGalleries();
-        placeDivsOnCircle();
-        initializeGallery();
 
-        setTimeout(() => {
-            moveItems()
-        }, 3000)
+
+        if (window.innerWidth > 768){
+            placeDivsOnCircle();
+            initializeAnimateGallery();
+
+            setTimeout(() => {
+                moveItems()
+            }, 2000)
+        } else {
+            sizeMobileWindows()
+            setTimeout(() => {
+               placeDivsInList() 
+            }, 2000)
+            
+        }
     // })
 })
 

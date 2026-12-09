@@ -776,44 +776,44 @@ function drag(el, id) {
 }
 
 /* Windows */
-const CATS = { code: "Code", art: "Art / Design" };
+// const CATS = { code: "Code", art: "Art / Design" };
 const lnk = (u, t) =>
   `<a class="btn" style="text-decoration:none;color:#000" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
-function openProject(pid) {
-  const p = PROJECTS.find((x) => x.id === pid);
-  const rows = [
-    ["Year", p.year],
-    ["Role", p.role],
-    ["Client", p.client],
-    ["Built with", p.stack],
-  ]
-    .filter((r) => r[1])
-    .map((r) => `<b>${r[0]}:</b><span>${esc(r[1])}</span>`)
-    .join("");
-  open(
-    "proj-" + pid,
-    p.title + ".exe",
-    "pc",
-    `<h2>${esc(p.title)}</h2><div class="shot" aria-hidden="true">${esc(p.cap)}</div>
-    ${rows ? `<div class="meta">${rows}</div>` : ""}<p>${esc(p.desc)}</p>
-    ${(p.sections || []).map((s) => `<h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>`).join("")}${p.notes ? `<h3>Project notes</h3><ul>${p.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
-    <div class="row">${p.link ? lnk(p.link, "Visit site") : ""}${p.code ? lnk(p.code, "View code") : ""}${(p.links || []).map((l) => lnk(l[1], l[0])).join("")}${p.page ? lnk(p.page, "Full project page") : ""}<button class="btn" data-close>Close</button></div>`,
-    560,
-    CATS[p.cat],
-    540,
-  );
-}
-function openFolder(cat) {
-  const list = PROJECTS.filter((p) => p.cat === cat);
-  open(
-    "folder-" + cat,
-    CATS[cat],
-    "folder",
-    `<div class="list">${list.map((p) => `<button class="item" data-open="${p.id}">${ico("pc")}<span><b>${esc(p.title)}</b><br>${esc(p.cap)}</span></button>`).join("")}</div>`,
-    400,
-    list.length + " object(s)",
-  );
-}
+// function openProject(pid) {
+//   const p = PROJECTS.find((x) => x.id === pid);
+//   const rows = [
+//     ["Year", p.year],
+//     ["Role", p.role],
+//     ["Client", p.client],
+//     ["Built with", p.stack],
+//   ]
+//     .filter((r) => r[1])
+//     .map((r) => `<b>${r[0]}:</b><span>${esc(r[1])}</span>`)
+//     .join("");
+//   open(
+//     "proj-" + pid,
+//     p.title + ".exe",
+//     "pc",
+//     `<h2>${esc(p.title)}</h2><div class="shot" aria-hidden="true">${esc(p.cap)}</div>
+//     ${rows ? `<div class="meta">${rows}</div>` : ""}<p>${esc(p.desc)}</p>
+//     ${(p.sections || []).map((s) => `<h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>`).join("")}${p.notes ? `<h3>Project notes</h3><ul>${p.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
+//     <div class="row">${p.link ? lnk(p.link, "Visit site") : ""}${p.code ? lnk(p.code, "View code") : ""}${(p.links || []).map((l) => lnk(l[1], l[0])).join("")}${p.page ? lnk(p.page, "Full project page") : ""}<button class="btn" data-close>Close</button></div>`,
+//     560,
+//     CATS[p.cat],
+//     540,
+//   );
+// }
+// function openFolder(cat) {
+//   const list = PROJECTS.filter((p) => p.cat === cat);
+//   open(
+//     "folder-" + cat,
+//     CATS[cat],
+//     "folder",
+//     `<div class="list">${list.map((p) => `<button class="item" data-open="${p.id}">${ico("pc")}<span><b>${esc(p.title)}</b><br>${esc(p.cap)}</span></button>`).join("")}</div>`,
+//     400,
+//     list.length + " object(s)",
+//   );
+// }
 function openAbout() {
   open(
     "about",
@@ -851,12 +851,13 @@ function openRecycle() {
 
 /* Desktop icons */
 const ICONS = [
-  ["Code", "folder", () => openFolder("code")],
-  ["Art / Design", "folder", () => openFolder("art")],
+  // ["Code", "folder", () => openFolder("code")],
+  // ["Art / Design", "folder", () => openFolder("art")],
   ["About / CV", "doc", openAbout],
   ["Contact", "mail", openContact],
-  ["Recycle Bin", "bin", openRecycle],
+  // ["Recycle Bin", "bin", openRecycle],
 ];
+const iconContainer = document.getElementById("desktop-icons")
 ICONS.forEach(([label, ic, fn]) => {
   const b = document.createElement("button");
   b.className = "icon";
@@ -872,7 +873,7 @@ ICONS.forEach(([label, ic, fn]) => {
     b.classList.add("sel");
     if (mobile() || matchMedia("(pointer:coarse)").matches) fn();
   });
-  desk.appendChild(b);
+  iconContainer.appendChild(b);
 });
 desk.addEventListener("pointerdown", (e) => {
   if (e.target === desk) {
@@ -885,8 +886,8 @@ desk.addEventListener("pointerdown", (e) => {
 
 /* Start menu */
 const SM = [
-  ["Code", "folder", () => openFolder("code")],
-  ["Art / Design", "folder", () => openFolder("art")],
+  // ["Code", "folder", () => openFolder("code")],
+  // ["Art / Design", "folder", () => openFolder("art")],
   ["About / CV", "doc", openAbout],
   ["Contact", "mail", openContact],
   null,
