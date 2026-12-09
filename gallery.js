@@ -257,7 +257,7 @@ j$(function() {
                 return
             } else {
                 items[id+1].style.zIndex = current.style.zIndex
-                current.style.zIndex = id - 1
+                current.style.zIndex = -(id - 1)
             }
         }
 
@@ -301,7 +301,7 @@ j$(function() {
             sizeMobileWindows()
             setTimeout(() => {
                placeDivsInList() 
-            }, 2000)
+            }, 1000)
             
         }
     // })

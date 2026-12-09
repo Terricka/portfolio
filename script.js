@@ -823,7 +823,7 @@ function openAbout() {
     <h2>CV</h2>${ME.cv.map((s) => `<p><b>${esc(s[0])}</b><br>${s[1].map(esc).join("<br>")}</p>`).join("")}
     <div class="row">${lnk(ME.resume, "Resume (PDF)")}</div>`,
     480,
-    "Ln 1, Col 1",
+    "About / CV",
   );
 }
 function openContact() {
@@ -949,5 +949,5 @@ open(
   "doc",
   `<h2>${esc(ME.name)}</h2><p><b>${esc(ME.role)}</b></p><p>Welcome to my portfolio. Double-click the <b>Code</b> or <b>Art / Design</b> folder on the desktop (or tap it on a phone) to open my work, one window per project.</p>`,
   400,
-  "Ln 1, Col 1",
+  "Welcome",
 );
