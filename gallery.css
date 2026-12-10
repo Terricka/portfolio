@@ -7,6 +7,10 @@
     top:0 */
 }
 
+h2 {
+    font-size: 2rem !important;
+}
+
 .circle-container {
     position: absolute;
     top: -1rem;
@@ -27,11 +31,11 @@
 
 /* WINDOW GALLERY */
 .window-gallery {
-    width: 400px;
+    width: 100%;
 }
 
 .window-gallery img {
-    width: 400px;
+    width: 100%;
 }
 
 
@@ -146,4 +150,36 @@ body {
 .up-button:active, 
 .down-button:active {
     border-color: #000 #fff #fff #000;
+}
+
+.prototyping {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.prototyping img {
+    width: 49%;
+}
+
+.window-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.window-gallery img {
+    max-height: 75vh;
+    max-width: 90vw
+}
+
+@media screen and (max-width: 768px) {
+   .prototyping {
+        display: block
+    }
+
+    .prototyping img {
+        width: 100%
+    } 
 }
