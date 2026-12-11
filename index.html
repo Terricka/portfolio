@@ -10,9 +10,19 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/MotionPathPlugin.min.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+            "three": "https://unpkg.com/three@0.155.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.155.0/examples/jsm/",
+            "dat.gui": "https://unpkg.com/dat.gui@0.7.9/build/dat.gui.module.js"
+            }
+        }
+    </script>
 </head>
 
 <body id="body">
+    <canvas class="webgl"></canvas>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
@@ -654,6 +664,7 @@
                 anywhere to restart)</span></div>
     </div>
 
+    <script type="module" src="three.js"></script>
     <script src="script.js" defer></script>
     <script src="gallery.js" defer></script>
 </body>
