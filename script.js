@@ -621,7 +621,7 @@ function open(id, title, icon, html, w = 420, status = "", h = 0) {
   el.querySelectorAll(".tb").forEach(
     (b) =>
       (b.onclick = (e) => {
-        e.stopPropagation();
+        // e.stopPropagation();
         const a = b.dataset.a;
         a === "close" ? close(id) : a === "min" ? minimize(id) : toggleMax(id);
       }),
