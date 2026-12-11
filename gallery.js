@@ -313,7 +313,6 @@ let topZ = 100;
 
 document.addEventListener('click', e => { 
     const projectWindow = e.target.closest('.project-window');
-    e.preventDefault();
     if (projectWindow) {
        projectWindow.style.zIndex = ++topZ ; 
     }
