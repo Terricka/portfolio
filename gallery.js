@@ -102,7 +102,7 @@ j$(function() {
             const items = j$('.opening:not(".welcome-container")').toArray();
 
 
-            const radius = window.innerWidth * .2 ; // Half of the container's width/height
+            const radius = window.innerWidth * .14 ; // Half of the container's width/height
             const centerX = container.offsetWidth / 2;
             const centerY = container.offsetHeight / 2;
             const totalItems = items.length;

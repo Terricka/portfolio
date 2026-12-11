@@ -601,7 +601,7 @@ function open(id, title, icon, html, w = 420, status = "", h = 0) {
   el.style.left = 300 + "px";
   el.style.top = 200 + "px";
   el.innerHTML = `<div class="title"><svg><use href="#i-${icon}"/></svg><span class="t">${esc(title)}</span>
-   <button class="tb" data-a="min" aria-label="Minimize">_</button><button class="tb" data-a="max" aria-label="Maximize">▫</button><button class="tb" data-a="close" aria-label="Close">✕</button></div>
+   <button class="tb" data-a="min" aria-label="Minimize">_</button><button class="tb" data-a="max" aria-label="Maximize">▫</button><button class="tb" data-a="min" aria-label="Close">✕</button></div>
    <div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
    <div class="body sunken">${html}</div>${status ? `<div class="status"><div>${esc(status)}</div></div>` : ""}${["n", "s", "e", "w", "nw", "ne", "sw", "se"].map((d) => `<i class="rz" data-d="${d}"></i>`).join("")}`;
   desk.appendChild(el);
@@ -814,18 +814,23 @@ const lnk = (u, t) =>
 //     list.length + " object(s)",
 //   );
 // }
-function openAbout() {
-  open(
-    "about",
-    "About / CV – Notepad",
-    "doc",
-    `<h2>${esc(ME.name)}</h2><p><b>${esc(ME.role)}</b></p>${ME.bio.map((t) => `<p>${esc(t)}</p>`).join("")}<p>${esc(ME.loves)}</p>
-    <h2>CV</h2>${ME.cv.map((s) => `<p><b>${esc(s[0])}</b><br>${s[1].map(esc).join("<br>")}</p>`).join("")}
-    <div class="row">${lnk(ME.resume, "Resume (PDF)")}</div>`,
-    480,
-    "About / CV",
-  );
+// function openAbout() {
+//   open(
+//     "about",
+//     "About / CV – Notepad",
+//     "doc",
+//     `<h2>${esc(ME.name)}</h2><p><b>${esc(ME.role)}</b></p>${ME.bio.map((t) => `<p>${esc(t)}</p>`).join("")}<p>${esc(ME.loves)}</p>
+//     <h2>CV</h2>${ME.cv.map((s) => `<p><b>${esc(s[0])}</b><br>${s[1].map(esc).join("<br>")}</p>`).join("")}
+//     <div class="row">${lnk(ME.resume, "Resume (PDF)")}</div>`,
+//     480,
+//     "About / CV",
+//   );
+// }
+
+function openResume () {
+  window.open('./TJ-Johnson-Engineering-Resume.pdf', '_blank', 'noopener,noreferrer');
 }
+
 function openContact() {
   open(
     "contact",
@@ -853,8 +858,8 @@ function openRecycle() {
 const ICONS = [
   // ["Code", "folder", () => openFolder("code")],
   // ["Art / Design", "folder", () => openFolder("art")],
-  ["About / CV", "doc", openAbout],
-  ["Contact", "mail", openContact],
+  // ["Resume", "doc", openResume],
+  // ["Contact", "mail", openContact],
   // ["Recycle Bin", "bin", openRecycle],
 ];
 const iconContainer = document.getElementById("desktop-icons")
@@ -888,8 +893,8 @@ desk.addEventListener("pointerdown", (e) => {
 const SM = [
   // ["Code", "folder", () => openFolder("code")],
   // ["Art / Design", "folder", () => openFolder("art")],
-  ["About / CV", "doc", openAbout],
-  ["Contact", "mail", openContact],
+  // ["Resume / CV", "doc", openResume],
+  // ["Contact", "mail", openContact],
   null,
   [
     "Shut Down…",
@@ -947,7 +952,24 @@ open(
   "welcome",
   "Welcome.txt – Notepad",
   "doc",
-  `<h2>${esc(ME.name)}</h2><p><b>${esc(ME.role)}</b></p><p>Welcome to my portfolio. Double-click the <b>Code</b> or <b>Art / Design</b> folder on the desktop (or tap it on a phone) to open my work, one window per project.</p>`,
+  `<h2>TJ Johnson</h2>
+    <p><b>Software & Design Engineer</b></p>
+    <div class="row">
+      <a class="btn" style="text-decoration:none;color:#000" href="./TJ-Johnson-Engineering-Resume.pdf" target="_blank" rel="noopener">RESUME (PDF)</a>
+      <a class="btn" style="text-decoration:none;color:#000" href="http://github.com/terricka" target="_blank" rel="noopener">Github</a>
+      <a class="btn" style="text-decoration:none;color:#000" href="mailto:" target="_blank" rel="noopener">Contact</a>
+    </div>
+    <br/>
+    <p>
+      <strong>TJ Johnson is an interactive developer/engineer whose work centers around the internet and its effects on the human experiences in music and media, present, past and future.</strong> 
+      <br/><br/>
+      She gathers inspiration for projects from utopic reflections on pop culture from the 1980s-2000s by re-contextualizing the objects and media from this time period into future scenarios.
+      <br/><br/>
+      When not imagining the future, TJ is an avid vinyl collector with an affection for Jazz
+      <br/><br/>
+      She received her B.A. in Radio, Television and Film from Howard University in Washington, D.C. and her M.F.A. in Design & Technology from the Parsons School of Design in New York City
+    </p>
+    `,
   400,
   "Welcome",
 );
