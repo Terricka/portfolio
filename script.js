@@ -957,7 +957,7 @@ open(
     <div class="row">
       <a class="btn" style="text-decoration:none;color:#000" href="./TJ-Johnson-Engineering-Resume.pdf" target="_blank" rel="noopener">RESUME (PDF)</a>
       <a class="btn" style="text-decoration:none;color:#000" href="http://github.com/terricka" target="_blank" rel="noopener">Github</a>
-      <a class="btn" style="text-decoration:none;color:#000" href="mailto:" target="_blank" rel="noopener">Contact</a>
+      <a class="btn" style="text-decoration:none;color:#000" href="mailto:info@tjjohnson.studio" target="_blank" rel="noopener">Contact</a>
     </div>
     <br/>
     <p>
