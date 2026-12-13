@@ -9,7 +9,7 @@ const ME = {
   ],
   loves:
     "Lover of: music, photography, streetwear, skating, art of all forms, and vintage track bikes, cameras and music technologies.",
-  resume: G + "s/TJ-Johnson-Creative-Engineering-Resume.pdf",
+  resume: G + "s/TJ-Johnson-Creative-Product-Engineer-Resume.pdf",
   cv: [
     [
       "Education",
@@ -48,7 +48,7 @@ const ME = {
     ["GitHub", "https://github.com/Terricka"],
     ["SoundCloud", "http://soundcloud.com/djkumbaya"],
     ["Blog", "http://www.terrickaj.com/"],
-    ["Resume (PDF)", G + "s/TJ-Johnson-Creative-Engineering-Resume.pdf"],
+    ["Resume (PDF)", G + "./TJ-Johnson-Creative-Product-Engineer-Resume.pdf"],
   ],
 };
 const V = (id) => "https://vimeo.com/" + id;
@@ -828,7 +828,8 @@ const lnk = (u, t) =>
 // }
 
 function openResume () {
-  window.open('./TJ-Johnson-Engineering-Resume.pdf', '_blank', 'noopener,noreferrer');
+  window.open('./TJ-Johnson-Creative-Product-Engineer-
+    Resume.pdf', '_blank', 'noopener,noreferrer');
 }
 
 function openContact() {
@@ -955,7 +956,7 @@ open(
   `<h2>TJ Johnson</h2>
     <p><b>Software & Design Engineer</b></p>
     <div class="row">
-      <a class="btn" style="text-decoration:none;color:#000" href="./TJ-Johnson-Engineering-Resume.pdf" target="_blank" rel="noopener">RESUME (PDF)</a>
+      <a class="btn" style="text-decoration:none;color:#000" href="./TJ-Johnson-Creative-Product-Engineer-Resume.pdf" target="_blank" rel="noopener">RESUME (PDF)</a>
       <a class="btn" style="text-decoration:none;color:#000" href="http://github.com/terricka" target="_blank" rel="noopener">Github</a>
       <a class="btn" style="text-decoration:none;color:#000" href="mailto:info@tjjohnson.studio" target="_blank" rel="noopener">Contact</a>
     </div>
