@@ -828,8 +828,7 @@ const lnk = (u, t) =>
 // }
 
 function openResume () {
-  window.open('./TJ-Johnson-Creative-Product-Engineer-
-    Resume.pdf', '_blank', 'noopener,noreferrer');
+  window.open('./TJ-Johnson-Creative-Product-Engineer-Resume.pdf', '_blank', 'noopener,noreferrer');
 }
 
 function openContact() {
