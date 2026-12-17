@@ -115,6 +115,21 @@ body {
     width: 90vw;
     height: 90vh;
 }
+
+
+ @media screen and (max-width: 768px) {
+
+    .project-window.maximized {
+        height: 80vh;
+        bottom: 2rem;
+        width: 98%;
+        top: 53% !important;
+        left: 47% !important;
+        /* left: 47mobile % */
+    }
+        
+}
+
 /* 
 .welcome-container {
     top: 200px;
