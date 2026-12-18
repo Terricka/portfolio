@@ -253,7 +253,7 @@ j$(function() {
             const items = j$('.project-window').toArray()
             const current = getDivOnTop()
             const id = parseInt(current.id.split("project-window-")[1])
-            if (id === items.length) {
+            if (id === items.length || !items[id+1]) {
                 return
             } else {
                 items[id+1].style.zIndex = current.style.zIndex

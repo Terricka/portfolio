@@ -16,7 +16,7 @@ window.addEventListener('mousemove', (event) => {
     // cursor.y = -(event.clientY / sizes.height - 0.5);
     cursor.x = event.clientX / sizes.width;
     cursor.y = event.clientY / sizes.height;
-    console.log(cursor)
+    // console.log(cursor)
 })
 
 /**
